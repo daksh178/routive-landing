@@ -18,7 +18,8 @@ export default {
         primary: {
           DEFAULT: token('primary'),
           foreground: token('primary-foreground'),
-          hover: token('primary-hover')
+          hover: token('primary-hover'),
+          deep: token('primary-deep')
         },
         secondary: {
           DEFAULT: token('secondary'),

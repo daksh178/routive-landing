@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { motion } from 'framer-motion';
+
+export const EASE = [0.22, 1, 0.36, 1];
 
 /** Fades and lifts its children into view once, when scrolled into the viewport. */
 export default function Reveal({ children, delay = 0, y = 28, className = '', as = 'div' }) {
@@ -10,26 +12,59 @@ export default function Reveal({ children, delay = 0, y = 28, className = '', as
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.8, delay, ease: EASE }}
     >
       {children}
     </Component>
   );
 }
 
-/** Section heading used across the page. */
-export function SectionHeading({ eyebrow, title, subtitle, align = 'center' }) {
+/** Serif italic accent word used inside headlines. */
+export function Accent({ children, className = '' }) {
+  return <span className={`font-serif font-normal italic tracking-normal text-primary ${className}`}>{children}</span>;
+}
+
+/**
+ * Section heading.
+ * align="center" stacks everything centred; align="split" puts the title left and the subtitle right on desktop.
+ */
+export function SectionHeading({ eyebrow, title, subtitle, align = 'center', dark = false }) {
+  const titleCls = `text-[2.1rem] font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem] ${
+    dark ? 'text-background' : 'text-foreground'
+  }`;
+  const subCls = `text-base leading-relaxed sm:text-lg ${dark ? 'text-background/70' : 'text-muted-foreground'}`;
+  const eyebrowCls = dark ? 'eyebrow !border-background/15 !bg-background/10 !text-accent' : 'eyebrow';
+
+  if (align === 'split') {
+    return (
+      <div className="mx-auto grid max-w-6xl items-end gap-6 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+        <Reveal>
+          {eyebrow && <span className={eyebrowCls}>{eyebrow}</span>}
+          <h2 className={`mt-5 ${titleCls}`}>{title}</h2>
+        </Reveal>
+        {subtitle && (
+          <Reveal delay={0.1}>
+            <p className={subCls}>{subtitle}</p>
+          </Reveal>
+        )}
+      </div>
+    );
+  }
+
   return (
-    <Reveal className={`max-w-2xl ${align === 'center' ? 'mx-auto text-center' : ''}`}>
-      {eyebrow && (
-        <span className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-          {eyebrow}
-        </span>
-      )}
-      <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
-        {title}
-      </h2>
-      {subtitle && <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">{subtitle}</p>}
+    <Reveal className="mx-auto max-w-3xl text-center">
+      {eyebrow && <span className={eyebrowCls}>{eyebrow}</span>}
+      <h2 className={`mt-5 ${titleCls}`}>{title}</h2>
+      {subtitle && <p className={`mx-auto mt-5 max-w-2xl ${subCls}`}>{subtitle}</p>}
     </Reveal>
   );
+}
+
+/** Returns a mousemove handler that feeds the .spotlight CSS effect. */
+export function useSpotlight() {
+  return useCallback((e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  }, []);
 }

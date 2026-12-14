@@ -21,10 +21,12 @@
   --border: oklch(92% 0.03 75);
   --input: oklch(94% 0.03 75);
   --ring: oklch(72% 0.19 55);
+  /* Derived accents used by the landing page */
+  --primary-deep: oklch(58% 0.2 40);
 }
 
 html {
-  scroll-padding-top: 88px;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -32,6 +34,7 @@ body {
   color: var(--foreground);
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 @layer components {
@@ -47,7 +50,7 @@ body {
   }
 
   .glass-strong {
-    background: color-mix(in oklch, var(--card) 80%, transparent);
+    background: color-mix(in oklch, var(--card) 78%, transparent);
     border: 1px solid color-mix(in oklch, var(--border) 80%, transparent);
     box-shadow:
       0 1px 0 0 rgba(255, 255, 255, 0.8) inset,
@@ -56,8 +59,25 @@ body {
     -webkit-backdrop-filter: blur(24px) saturate(170%);
   }
 
+  /* Elevated white surface with a hairline border: bento tiles and floating UI */
+  .surface {
+    background: var(--card);
+    border: 1px solid color-mix(in oklch, var(--border) 90%, transparent);
+    box-shadow:
+      0 1px 2px rgba(60, 30, 5, 0.04),
+      0 12px 32px -16px rgba(120, 60, 10, 0.18);
+  }
+
+  /* Gradient hairline border */
+  .gradient-border {
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(140deg, var(--primary), color-mix(in oklch, var(--accent) 70%, transparent) 35%, var(--border) 60%, var(--primary-deep)) border-box;
+    border: 1.5px solid transparent;
+  }
+
   .text-gradient {
-    background: linear-gradient(100deg, var(--primary) 10%, oklch(62% 0.2 35) 50%, oklch(70% 0.17 75) 90%);
+    background: linear-gradient(100deg, var(--primary) 10%, var(--primary-deep) 50%, oklch(74% 0.16 75) 90%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -67,23 +87,82 @@ body {
 
   .grid-pattern {
     background-image:
-      linear-gradient(to right, color-mix(in oklch, var(--border) 70%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklch, var(--border) 70%, transparent) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+      linear-gradient(to right, color-mix(in oklch, var(--border) 75%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklch, var(--border) 75%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 20%, transparent 75%);
+  }
+
+  .dot-pattern {
+    background-image: radial-gradient(color-mix(in oklch, var(--background) 14%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Cursor spotlight: JS sets --mx / --my on the element */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklch, var(--primary) 12%, transparent), transparent 60%);
+  }
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-primary backdrop-blur;
   }
 
   .field {
-    @apply w-full rounded-xl border border-border bg-card/80 px-4 py-3 text-sm font-medium text-foreground placeholder:text-muted-foreground/80 outline-none transition-all focus:border-primary focus:ring-4 focus:ring-primary/15;
+    @apply w-full rounded-xl border border-border bg-background px-4 py-3 text-sm font-medium text-foreground outline-none transition-all placeholder:text-muted-foreground/70 hover:border-primary/40 focus:border-primary focus:bg-card focus:ring-4 focus:ring-primary/15;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-glow transition-all hover:bg-primary-hover hover:shadow-glow-lg active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-glow transition-all hover:bg-primary-hover hover:shadow-glow-lg active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  /* Light sweep across primary buttons on hover */
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%) skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transition: transform 0.7s ease;
+  }
+  .btn-primary:hover::after {
+    transform: translateX(120%) skewX(-20deg);
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold text-foreground transition-all hover:bg-secondary/80;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/70 px-6 py-3.5 text-sm font-bold text-foreground backdrop-blur transition-all hover:border-primary/40 hover:bg-card;
+  }
+
+  /* Range slider in brand colours: JS sets --fill */
+  .range {
+    @apply h-2 w-full cursor-pointer appearance-none rounded-full outline-none;
+    background: linear-gradient(to right, var(--primary) var(--fill, 50%), color-mix(in oklch, var(--background) 16%, transparent) var(--fill, 50%));
+  }
+  .range::-webkit-slider-thumb {
+    @apply h-5 w-5 cursor-grab appearance-none rounded-full border-4 border-primary bg-white shadow-lg transition-transform;
+  }
+  .range::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+  .range::-moz-range-thumb {
+    @apply h-4 w-4 rounded-full border-4 border-primary bg-white;
+  }
+  .range:focus-visible {
+    @apply ring-4 ring-primary/40;
   }
 }
 
@@ -103,13 +182,27 @@ body {
   to { transform: translateX(-50%); }
 }
 
+@keyframes marquee-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
 @keyframes dash {
   to { stroke-dashoffset: -40; }
 }
 
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
 .animate-blob { animation: blob 16s ease-in-out infinite; }
-.animate-marquee { animation: marquee 38s linear infinite; }
+.animate-marquee { animation: marquee 50s linear infinite; }
+.animate-marquee-reverse { animation: marquee-reverse 50s linear infinite; }
 .animate-dash { animation: dash 1.4s linear infinite; }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.pause-on-hover:hover .animate-marquee,
+.pause-on-hover:hover .animate-marquee-reverse { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -120,6 +213,7 @@ body {
   }
 }
 
+::selection { background: var(--primary); color: white; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: var(--background); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }

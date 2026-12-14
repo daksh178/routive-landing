@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Car, User, Repeat, ArrowRight, Loader2, CheckCircle2, AlertCircle, Share2, Copy, Gift, Clock, Bell } from 'lucide-react';
 import { invokeFunction } from '../lib/api';
 import { SERVICE_REGIONS } from '../config/regions';
-import Reveal from './Reveal';
+import Reveal, { Accent } from './Reveal';
 
 const ROLE_OPTIONS = [
   { value: 'rider', label: 'I have a vehicle', icon: Car },
@@ -145,14 +145,13 @@ export default function WaitlistForm() {
   };
 
   return (
-    <section id="waitlist" className="relative px-4 py-24 sm:px-6">
-      <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+    <section id="waitlist" className="relative px-4 py-24 sm:px-6 lg:py-32">
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/3 -z-10 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-primary/15 blur-[120px]" />
+      <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <Reveal className="lg:sticky lg:top-28">
-          <span className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-            Join the waitlist
-          </span>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl lg:leading-[1.08]">
-            Be first on your route when we launch
+          <span className="eyebrow">Join the waitlist</span>
+          <h2 className="mt-5 text-[2.1rem] font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]">
+            Be first on your route when we <Accent>launch</Accent>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
             We are opening Routiva corridor by corridor. Tell us where you travel and we will let you know as soon as there
@@ -168,7 +167,7 @@ export default function WaitlistForm() {
                 transition={{ delay: 0.2 + i * 0.12, duration: 0.5 }}
                 className="flex items-center gap-3 text-sm font-semibold text-foreground"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-card text-primary shadow-card">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-border bg-card text-primary shadow-card">
                   <Icon className="h-5 w-5" />
                 </span>
                 {text}
@@ -178,8 +177,19 @@ export default function WaitlistForm() {
         </Reveal>
 
         <Reveal delay={0.15}>
-          <div className="glass-strong relative overflow-hidden rounded-[2rem] p-6 sm:p-8">
-            <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-primary/20 blur-3xl" />
+          <div className="gradient-border relative overflow-hidden rounded-[2rem] p-6 shadow-[0_40px_90px_-40px_rgba(120,60,10,0.45)] sm:p-9">
+            <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-primary/15 blur-3xl" />
+            {!result && (
+              <div className="relative mb-6 flex items-center justify-between gap-3 border-b border-border pb-5">
+                <div>
+                  <p className="text-lg font-extrabold text-foreground">Reserve your spot</p>
+                  <p className="text-xs font-semibold text-muted-foreground">Free, and takes under a minute</p>
+                </div>
+                <span className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-700">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" /> Open now
+                </span>
+              </div>
+            )}
             <AnimatePresence mode="wait">
               {result ? (
                 <motion.div
@@ -254,7 +264,7 @@ export default function WaitlistForm() {
                             className={`flex flex-col items-center gap-1.5 rounded-2xl border px-2 py-3.5 text-center text-xs font-bold transition-all ${
                               active
                                 ? 'border-primary bg-primary text-primary-foreground shadow-glow'
-                                : 'border-border bg-card/70 text-foreground hover:border-primary/60'
+                                : 'border-border bg-background text-foreground hover:border-primary/60 hover:bg-card'
                             }`}
                           >
                             <Icon className="h-5 w-5" />
@@ -330,7 +340,7 @@ export default function WaitlistForm() {
                     )}
                   </AnimatePresence>
 
-                  <button type="submit" disabled={submitting} className="btn-primary group w-full !py-4 text-base">
+                  <button type="submit" disabled={submitting} className="btn-primary group w-full !rounded-2xl !py-4 text-base">
                     {submitting ? (
                       <>
                         <Loader2 className="h-5 w-5 animate-spin" /> Saving your spot...
