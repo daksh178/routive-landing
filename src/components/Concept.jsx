@@ -64,7 +64,7 @@ function RouteTrack({ scenario }) {
   const tone = scenario.match ? 'bg-emerald-500' : 'bg-red-400';
 
   return (
-    <div className="relative px-3 pb-12 pt-16 sm:px-6">
+    <div className="relative px-3 pb-16 pt-16 sm:px-6 sm:pb-12">
       <div className="relative h-2.5 rounded-full bg-primary/20">
         {/* Rider's car driving the whole route */}
         <motion.div
@@ -118,9 +118,11 @@ function RouteTrack({ scenario }) {
                 }`}
               />
               <span
-                className={`absolute left-1/2 top-7 -translate-x-1/2 whitespace-nowrap text-[10px] font-bold sm:text-xs ${
+                className={`absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-bold sm:top-7 sm:text-xs ${
                   isEnd ? 'text-foreground' : 'text-muted-foreground'
-                } ${i % 2 === 1 && !isEnd ? 'hidden sm:block' : ''}`}
+                } ${i % 2 === 1 ? 'top-11' : 'top-7'} ${i === 0 ? 'max-sm:left-0 max-sm:translate-x-0' : ''} ${
+                  i === STOPS.length - 1 ? 'max-sm:left-auto max-sm:right-0 max-sm:translate-x-0' : ''
+                }`}
               >
                 {s}
               </span>
@@ -172,7 +174,7 @@ export default function Concept() {
                 type="button"
                 aria-selected={active.id === s.id}
                 onClick={() => setActive(s)}
-                className={`relative flex-1 whitespace-nowrap rounded-2xl px-2.5 py-2.5 text-xs font-bold transition-colors sm:px-4 sm:text-sm ${
+                className={`relative flex-1 rounded-2xl px-1.5 py-2.5 text-[11px] font-bold leading-tight sm:whitespace-nowrap transition-colors sm:px-4 sm:text-sm ${
                   active.id === s.id ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >

@@ -10,13 +10,21 @@ import SavingsCalculator from './components/SavingsCalculator';
 import WaitlistForm from './components/WaitlistForm';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
 
 function Background() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[1400px] overflow-hidden">
       <div className="grid-pattern absolute inset-0" />
-      <div className="animate-blob absolute -left-40 -top-24 h-[34rem] w-[34rem] rounded-full bg-primary/20 blur-[120px]" />
-      <div className="animate-blob absolute -right-32 top-[8%] h-[30rem] w-[30rem] rounded-full bg-accent/35 blur-[120px] [animation-delay:5s]" />
+      {/* Soft blobs drawn with radial gradients (no filter: blur) to avoid compositing flicker */}
+      <div
+        className="animate-blob absolute -left-64 -top-48 h-[50rem] w-[50rem] rounded-full will-change-transform"
+        style={{ background: 'radial-gradient(closest-side, color-mix(in oklch, var(--primary) 20%, transparent), transparent)' }}
+      />
+      <div
+        className="animate-blob absolute -right-56 -top-[4%] h-[46rem] w-[46rem] rounded-full will-change-transform [animation-delay:5s]"
+        style={{ background: 'radial-gradient(closest-side, color-mix(in oklch, var(--accent) 35%, transparent), transparent)' }}
+      />
     </div>
   );
 }
@@ -47,6 +55,7 @@ export default function LandingPage() {
         <FAQ />
       </main>
       <Footer />
+      <ScrollToTop />
     </div>
   );
 }

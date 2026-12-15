@@ -77,13 +77,13 @@ function PreferenceChips() {
     return () => clearInterval(t);
   }, [options.length]);
   return (
-    <div className="mt-5 flex flex-wrap gap-1.5 rounded-2xl bg-background p-1.5">
+    <div className="mt-5 flex gap-1 rounded-2xl bg-background p-1.5">
       {options.map((o, idx) => (
-        <span key={o} className="relative flex-1 rounded-xl px-2 py-2 text-center text-[11px] font-bold">
+        <span key={o} className="relative flex min-w-0 flex-1 items-center justify-center rounded-xl px-1.5 py-2 text-center text-[11px] font-bold leading-tight">
           {idx === i && (
             <motion.span layoutId="pref-chip" className="absolute inset-0 rounded-xl bg-primary shadow-glow" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />
           )}
-          <span className={`relative whitespace-nowrap ${idx === i ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{o}</span>
+          <span className={`relative ${idx === i ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{o}</span>
         </span>
       ))}
     </div>
@@ -175,14 +175,14 @@ export default function Features() {
 
         <Tile delay={0.2}>
           <TileHead icon={BadgeIndianRupee} title="Fair cost split" text="Riders set a daily contribution or a fuel split. Seekers see it upfront. No surge, ever." />
-          <div className="mt-5 flex items-end justify-between rounded-2xl bg-background px-4 py-3">
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-2 rounded-2xl bg-background px-4 py-3">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Per seat</p>
-              <p className="text-2xl font-extrabold text-foreground">
+              <p className="whitespace-nowrap text-2xl font-extrabold text-foreground">
                 ₹60<span className="text-xs font-bold text-muted-foreground"> /day</span>
               </p>
             </div>
-            <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">No surge</span>
+            <span className="rounded-full bg-emerald-50 whitespace-nowrap px-2.5 py-1 text-[11px] font-bold text-emerald-700">No surge</span>
           </div>
         </Tile>
 

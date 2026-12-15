@@ -62,7 +62,12 @@ function Showcase() {
   return (
     <div className="relative mx-auto mt-16 max-w-5xl sm:mt-20" style={{ perspective: 1400 }}>
       {/* Glow + concentric rings behind the phone */}
-      <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/25 blur-[100px]" />
+      {/* Radial gradient instead of filter: blur() — large blur filters flicker in Chrome next to animated layers */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[820px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{ background: 'radial-gradient(closest-side, color-mix(in oklch, var(--primary) 22%, transparent), transparent)' }}
+      />
       {[380, 560, 740].map((s, i) => (
         <motion.div
           key={s}
@@ -77,7 +82,22 @@ function Showcase() {
 
       {/* Animated route line across the stage */}
       <svg aria-hidden="true" viewBox="0 0 1000 400" className="absolute inset-x-0 top-1/2 hidden h-[400px] w-full -translate-y-1/2 md:block" fill="none">
-        <motion.path
+        {/* The draw-in runs on a mask so it never fights the marching-dash animation
+            (both drive stroke-dasharray/offset, which made the line blink) */}
+        <defs>
+          <mask id="hero-route-reveal" maskUnits="userSpaceOnUse" x="-50" y="0" width="1100" height="400">
+            <motion.path
+              d="M -20 320 C 180 330, 220 150, 400 170 S 640 330, 800 200 S 960 60, 1020 80"
+              stroke="white"
+              strokeWidth="12"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 2, delay: 0.6, ease: 'easeInOut' }}
+            />
+          </mask>
+        </defs>
+        <path
           d="M -20 320 C 180 330, 220 150, 400 170 S 640 330, 800 200 S 960 60, 1020 80"
           stroke="var(--primary)"
           strokeOpacity="0.45"
@@ -85,9 +105,7 @@ function Showcase() {
           strokeLinecap="round"
           strokeDasharray="10 12"
           className="animate-dash"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 2, delay: 0.6, ease: 'easeInOut' }}
+          mask="url(#hero-route-reveal)"
         />
         <circle r="7" fill="var(--primary)">
           <animateMotion dur="7s" repeatCount="indefinite" path="M -20 320 C 180 330, 220 150, 400 170 S 640 330, 800 200 S 960 60, 1020 80" />
@@ -174,7 +192,7 @@ export default function Hero() {
         </motion.a>
 
         <h1 className="mt-7 text-[2.7rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-7xl lg:text-[5.6rem]">
-          <span className="block">
+          <span className="block text-balance">
             {words.map((w, i) => (
               <motion.span
                 key={w + i}
